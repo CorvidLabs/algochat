@@ -31,17 +31,24 @@ fn keys(object: &Value, expected: &[&str], context: &str) {
         .map(String::as_str)
         .collect();
     let expected: BTreeSet<&str> = expected.iter().copied().collect();
-    assert_eq!(actual, expected, "{context}: fields differ");
+    assert!(
+        actual == expected,
+        "{context}: fields differ"
+    );
 }
 
 fn text<'a>(value: &'a Value, context: &str) -> &'a str {
-    value
-        .as_str()
-        .unwrap_or_else(|| panic!("{context}: not a string"))
+    match value.as_str() {
+        Some(text) => text,
+        None => panic!("{context}: not a string"),
+    }
 }
 
 fn bytes(value: &Value, context: &str) -> Vec<u8> {
-    hex::decode(text(value, context)).unwrap_or_else(|error| panic!("{context}: {error}"))
+    match hex::decode(text(value, context)) {
+        Ok(bytes) => bytes,
+        Err(_) => panic!("{context}: not hex"),
+    }
 }
 
 fn bytes32(value: &Value, context: &str) -> [u8; 32] {
@@ -87,18 +94,23 @@ fn members_join_over_the_hybrid_session_and_read_the_room() {
         let address = SigningKey::from_bytes(seed.as_slice().try_into().unwrap())
             .verifying_key()
             .to_bytes();
-        assert_eq!(
-            address.as_slice(),
-            bytes(&account["address"], name),
-            "{name}: address"
+        let expected = bytes(&account["address"], name);
+        assert!(
+            address.as_slice() == expected.as_slice(),
+            "{name}: address mismatch"
         );
         let (_, public) = derive_keys_from_seed(&seed).unwrap();
-        assert_eq!(
-            public.as_bytes().as_slice(),
-            bytes(&account["x25519_public"], name)
+        let x25519 = bytes(&account["x25519_public"], name);
+        assert!(
+            public.as_bytes().as_slice() == x25519.as_slice(),
+            "{name}: x25519 mismatch"
         );
         let mlkem = derive_mlkem768(&seed).unwrap();
-        assert_eq!(mlkem.encaps_key, bytes(&account["encaps_key"], name));
+        let encaps = bytes(&account["encaps_key"], name);
+        assert!(
+            mlkem.encaps_key.as_slice() == encaps.as_slice(),
+            "{name}: encaps key mismatch"
+        );
         seeds.insert(name.clone(), seed);
         addresses.insert(name.clone(), address);
     }

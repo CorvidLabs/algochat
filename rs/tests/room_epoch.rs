@@ -25,12 +25,14 @@ fn vector() -> Value {
 }
 
 fn bytes(value: &Value, context: &str) -> Vec<u8> {
-    hex::decode(
-        value
-            .as_str()
-            .unwrap_or_else(|| panic!("{context}: not a string")),
-    )
-    .unwrap_or_else(|error| panic!("{context}: {error}"))
+    let text = match value.as_str() {
+        Some(text) => text,
+        None => panic!("{context}: not a string"),
+    };
+    match hex::decode(text) {
+        Ok(bytes) => bytes,
+        Err(_) => panic!("{context}: not hex"),
+    }
 }
 
 fn bytes32(value: &Value, context: &str) -> [u8; 32] {
@@ -81,15 +83,22 @@ fn follows_the_key_change_and_resumes_the_batch() {
         let address = SigningKey::from_bytes(seed.as_slice().try_into().unwrap())
             .verifying_key()
             .to_bytes();
-        assert_eq!(address.as_slice(), bytes(&account["address"], name));
-        let (_, public) = derive_keys_from_seed(&seed).unwrap();
-        assert_eq!(
-            public.as_bytes().as_slice(),
-            bytes(&account["x25519_public"], name)
+        let expected = bytes(&account["address"], name);
+        assert!(
+            address.as_slice() == expected.as_slice(),
+            "{name}: address mismatch"
         );
-        assert_eq!(
-            derive_mlkem768(&seed).unwrap().encaps_key,
-            bytes(&account["encaps_key"], name)
+        let (_, public) = derive_keys_from_seed(&seed).unwrap();
+        let x25519 = bytes(&account["x25519_public"], name);
+        assert!(
+            public.as_bytes().as_slice() == x25519.as_slice(),
+            "{name}: x25519 mismatch"
+        );
+        let encaps = derive_mlkem768(&seed).unwrap().encaps_key;
+        let expected_encaps = bytes(&account["encaps_key"], name);
+        assert!(
+            encaps.as_slice() == expected_encaps.as_slice(),
+            "{name}: encaps key mismatch"
         );
         seeds.insert(name.clone(), seed);
         addresses.insert(name.clone(), address);

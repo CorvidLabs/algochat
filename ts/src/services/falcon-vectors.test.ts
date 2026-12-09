@@ -38,12 +38,12 @@ describe('released Falcon-1024 vectors', () => {
         const seed = algosdk.pq25WordMnemonicToSeed(phrase, algosdk.FALCON_1024_SCHEME);
         expect(Buffer.from(seed).toString('hex')).toBe(Buffer.from(b64(vector['seed'] as string)).toString('hex'));
 
-        const { publicKey, privateKey } = generateKey(seed);
+        const { publicKey } = generateKey(seed);
         expect(Buffer.from(publicKey).toString('hex')).toBe(
             Buffer.from(b64(vector['publicKey'] as string)).toString('hex'),
         );
         const derived = algosdk.addressFromPQKey(algosdk.FALCON_1024_SCHEME, publicKey);
-        expect(derived.address.toString()).toBe(vector['address']);
+        expect(derived.address.toString()).toBe(vector['address'] as string);
         expect(() =>
             algosdk.addressFromPQSig({
                 sch: algosdk.FALCON_1024_SCHEME,
