@@ -198,12 +198,16 @@ pub const SIGNATURE_SIZE: usize = 64;
 /// Minimum payment amount in microAlgos (0.001 ALGO).
 pub const MINIMUM_PAYMENT: u64 = 1000;
 
-/// Returns the microAlgo fee for a payment that carries a note.
+/// Falcon-1024 pays this many minimum fees before the note surcharge.
 ///
-/// The first 1024 bytes cost one minimum fee. Each byte past 1024 adds one
-/// ten-thousandth of `min_fee`, rounded up once. This crate has no Falcon
-/// signer, so the scheme component is one minimum fee and the note surcharge
-/// is added on top.
+/// Matches TypeScript `FALCON_FEE_MULTIPLIER` and Raven's three-minimum-fee rule.
+pub const FALCON_FEE_MULTIPLIER: u64 = 3;
+
+/// Returns the microAlgo fee for an Ed25519 payment that carries a note.
+///
+/// The scheme component is one minimum fee. Each byte past 1024 adds one
+/// ten-thousandth of `min_fee`, rounded up once. Falcon-1024 uses
+/// [`payment_fee_for_scheme`] with `falcon` set.
 ///
 /// # Errors
 ///
@@ -211,6 +215,22 @@ pub const MINIMUM_PAYMENT: u64 = 1000;
 /// [`MAX_NOTE_SIZE`]. Returns [`AlgoChatError::TransactionFailed`] when the
 /// computed fee does not fit in a `u64`.
 pub fn payment_fee(note_size: usize, min_fee: u64) -> Result<u64> {
+    payment_fee_for_scheme(note_size, min_fee, false)
+}
+
+/// Returns the microAlgo fee for a note payment.
+///
+/// `falcon` selects the Falcon-1024 scheme fee: `min_fee` times [`FALCON_FEE_MULTIPLIER`].
+/// Otherwise the scheme fee is one minimum fee. The note surcharge is the same
+/// either way: each byte past 1024 adds one ten-thousandth of `min_fee`,
+/// rounded up once.
+///
+/// # Errors
+///
+/// Returns [`AlgoChatError::NoteTooLarge`] when `note_size` exceeds
+/// [`MAX_NOTE_SIZE`]. Returns [`AlgoChatError::TransactionFailed`] when the
+/// computed fee does not fit in a `u64`.
+pub fn payment_fee_for_scheme(note_size: usize, min_fee: u64, falcon: bool) -> Result<u64> {
     if note_size > MAX_NOTE_SIZE {
         return Err(AlgoChatError::NoteTooLarge(note_size));
     }
@@ -219,7 +239,12 @@ pub fn payment_fee(note_size: usize, min_fee: u64) -> Result<u64> {
     // (over * min_fee + 9999) / 10000 rounds the per-byte surcharge up once.
     let over = note_size.saturating_sub(NOTE_FEE_INCLUDED_BYTES) as u128;
     let surcharge = (over * u128::from(min_fee)).div_ceil(10_000);
-    let fee = u128::from(min_fee) + surcharge;
+    let scheme = if falcon {
+        u128::from(min_fee) * u128::from(FALCON_FEE_MULTIPLIER)
+    } else {
+        u128::from(min_fee)
+    };
+    let fee = scheme + surcharge;
     u64::try_from(fee).map_err(|_| {
         AlgoChatError::TransactionFailed("Payment fee does not fit in u64".to_string())
     })
@@ -242,5 +267,19 @@ mod tests {
             payment_fee(MAX_NOTE_SIZE + 1, 1000),
             Err(AlgoChatError::NoteTooLarge(_))
         ));
+        assert!(matches!(
+            payment_fee_for_scheme(MAX_NOTE_SIZE + 1, 1000, true),
+            Err(AlgoChatError::NoteTooLarge(_))
+        ));
+    }
+
+    #[test]
+    fn test_falcon_payment_fees_at_min_fee_1000() {
+        assert_eq!(FALCON_FEE_MULTIPLIER, 3);
+        assert_eq!(payment_fee_for_scheme(1024, 1000, true).unwrap(), 3000);
+        assert_eq!(payment_fee_for_scheme(1025, 1000, true).unwrap(), 3001);
+        assert_eq!(payment_fee_for_scheme(2000, 1000, true).unwrap(), 3098);
+        assert_eq!(payment_fee_for_scheme(4096, 1000, true).unwrap(), 3308);
+        assert_eq!(payment_fee_for_scheme(1024, 1000, false).unwrap(), 1000);
     }
 }

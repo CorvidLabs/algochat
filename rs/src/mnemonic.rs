@@ -12,10 +12,10 @@
 //! ML-KEM-768 keys (as TypeScript `createChatAccountFromMnemonic` and
 //! `deriveMLKEMKeyPair` do).
 //!
-//! Ed25519 only. TypeScript can also make a Falcon-1024 account from the same
-//! words, and that account has a different address. A phrase does not say
-//! which scheme made it, so restoring a Falcon phrase here gives the Ed25519
-//! address of those words (with the same encryption keys). Falcon is #69.
+//! Ed25519 only on this path. The same words also derive a Falcon-1024 account
+//! ([`crate::FalconAccount::from_mnemonic`]) with a different address and the
+//! same encryption keys. A phrase does not say which scheme made it, so
+//! [`restore_ed25519_account`] still returns the Ed25519 address.
 
 use ed25519_dalek::SigningKey;
 use rand::RngCore;
@@ -123,13 +123,42 @@ pub fn validate_mnemonic(phrase: &str) -> bool {
     mnemonic_to_entropy(phrase).is_ok()
 }
 
-/// Returns the Algorand address of an Ed25519 public key.
+/// Returns the Algorand address of 32 address bytes.
+///
+/// Ed25519 accounts pass the public key. A Falcon account passes the 32-byte
+/// `PQA` hash from [`crate::address_from_pq_key`]. The checksum is the last
+/// four bytes of SHA-512/256, matching algosdk.
 pub fn algorand_address(public_key: &[u8; 32]) -> String {
     let hash = Sha512_256::digest(public_key);
     let mut full = [0u8; 36];
     full[..32].copy_from_slice(public_key);
     full[32..].copy_from_slice(&hash[hash.len() - 4..]);
     data_encoding::BASE32_NOPAD.encode(&full)
+}
+
+/// Decodes a checksummed Algorand address to its 32 bytes.
+///
+/// # Errors
+///
+/// Returns [`AlgoChatError::InvalidPublicKey`] when the text is not 58
+/// characters of canonical base32, or the checksum does not match.
+pub fn decode_algorand_address(address: &str) -> Result<[u8; 32]> {
+    let decoded = data_encoding::BASE32_NOPAD
+        .decode(address.as_bytes())
+        .map_err(|_| AlgoChatError::InvalidPublicKey("address is not canonical base32".into()))?;
+    if decoded.len() != 36 {
+        return Err(AlgoChatError::InvalidPublicKey(
+            "address is the wrong length".into(),
+        ));
+    }
+    let mut key = [0u8; 32];
+    key.copy_from_slice(&decoded[..32]);
+    if algorand_address(&key) != address {
+        return Err(AlgoChatError::InvalidPublicKey(
+            "address checksum does not match".into(),
+        ));
+    }
+    Ok(key)
 }
 
 /// An Ed25519 AlgoChat account and the keys its phrase derives.
