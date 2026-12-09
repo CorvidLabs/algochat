@@ -614,6 +614,10 @@ The TypeScript tests run the script into a temporary directory and fail, naming 
 
 `vectors/room-join-v1.json` is one invite-only room written by `ts/scripts/emit-room-join-vector.ts`. The owner, two members, and one outsider use the synthetic seeds `0x00..0x1f`, `0x20..0x3f`, `0x40..0x5f`, and `0x60..0x7f`. Their account ids are the Ed25519 public keys of those seeds. The group id is `0x11` repeated and the mailbox is `0x22` repeated. Random draws use the same SHA-256 counter stream as the conversation vectors, under the label `AlgoChat test vector room-join-v1`. Rust reads it from `rs/vectors/room-join-v1.json`. If Rust and TypeScript disagree, file a bug. Do not edit the vector to force a pass. Regenerate with `cd ts && bun scripts/emit-room-join-vector.ts && cp ../vectors/room-join-v1.json ../rs/vectors/`.
 
+`vectors/room-epoch-v1.json` grows that room to 19 members, removes one, and hands the epoch-2 key to the 17 members besides the owner. The first pass is 15 of a batch of 16. A channel of the room drops the removed member and delivers its own key. Written by `ts/scripts/emit-room-epoch-vector.ts`.
+
+`vectors/legacy-room-v1.json` is legacy `0x06` actions 1 to 4 and `0x07` messages with no `0x03` chain. Action 1 is the `vectors/group-v1.json` membership note. The known message key is the action-4 group key. Written by `ts/scripts/emit-legacy-room-vector.ts`.
+
 ## Coverage boundaries
 
 | Evidence | Establishes | Does not establish alone |
@@ -628,6 +632,8 @@ The TypeScript tests run the script into a temporary directory and fail, naming 
 | `vectors/psk-kept-v1.json` | Kept version `0x02` Extra lock notes at counters 0 to 4294967295 read by recipient and sender, every case, and the counter window across a saved and restored state, in TypeScript and Rust | Version `0x01` notes; whether an app persists its counter state; that Raven Desktop never writes Extra lock notes |
 | `vectors/pq-mnemonic.json`, `vectors/pq-payment.json`, `vectors/pq-rekeyed-payment.json` | Phrase-to-Falcon-seed, native and rekeyed addresses, canonical `pqsig` bytes, and exact signed payments from algosdk 3.7.0, checked by TypeScript and Rust | Logic-sig delegation; that a payment was accepted on chain |
 | `vectors/room-join-v1.json` | A TypeScript invite-only room: create, two adds, a Hybrid handshake and 227-byte key delivery to each member, messages from the owner and both members, a repeated counter rejected, and the outsider ignored by `sender_may_post`. Rust checks the same file | That the notes were confirmed on chain |
+| `vectors/room-epoch-v1.json` | That room grown to 19 members, an epoch-2 key for the 17 members besides the owner, a 15-of-16 handout resumed without repeating a landed recipient, epoch-1 history still opening, and a channel departure plus its own key delivery | That the payments were confirmed on chain |
+| `vectors/legacy-room-v1.json` | Legacy 195-byte actions 1 to 4, action 1 equal to `group-v1.json`, and `0x07` messages opened with the known key while a repeated sender counter is rejected. No `0x03` chain | An owner, a roster, or current-key-only history |
 | Historical LocalNet reports in [PARITY.md](PARITY.md) | The author's reported run at its stated rounds | Independent current-head or release-package qualification |
 
 Use the exact [wire tables](PROTOCOL.md#57-hybrid-session-protocols-0x04-and-0x05) and [flow guide](docs/PROTOCOL-FLOWS.md) alongside the fixtures. `vectors/group-admin-v1.json` is unchanged. `vectors/group-admin-delta-v1.json` is the delta note. The LocalNet record for that note is PROTOCOL.md.
