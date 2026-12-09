@@ -24,14 +24,14 @@ fn vector() -> Value {
     serde_json::from_str(&text).unwrap_or_else(|error| panic!("{path}: {error}"))
 }
 
-fn bytes(value: &Value, context: &str) -> Vec<u8> {
+fn bytes(value: &Value, _context: &str) -> Vec<u8> {
     let text = match value.as_str() {
         Some(text) => text,
-        None => panic!("{context}: not a string"),
+        None => panic!("not a string"),
     };
     match hex::decode(text) {
         Ok(bytes) => bytes,
-        Err(_) => panic!("{context}: not hex"),
+        Err(_) => panic!("not hex"),
     }
 }
 
@@ -39,16 +39,15 @@ fn bytes32(value: &Value, context: &str) -> [u8; 32] {
     bytes(value, context)
         .as_slice()
         .try_into()
-        .unwrap_or_else(|_| panic!("{context}: not 32 bytes"))
+        .unwrap_or_else(|_| panic!("not 32 bytes"))
 }
 
 fn list32(value: &Value, context: &str) -> Vec<[u8; 32]> {
     value
         .as_array()
-        .unwrap_or_else(|| panic!("{context}: not a list"))
+        .unwrap_or_else(|| panic!("not a list"))
         .iter()
-        .enumerate()
-        .map(|(index, item)| bytes32(item, &format!("{context}[{index}]")))
+        .map(|item| bytes32(item, context))
         .collect()
 }
 
@@ -86,19 +85,19 @@ fn follows_the_key_change_and_resumes_the_batch() {
         let expected = bytes(&account["address"], name);
         assert!(
             address.as_slice() == expected.as_slice(),
-            "{name}: address mismatch"
+            "address mismatch"
         );
         let (_, public) = derive_keys_from_seed(&seed).unwrap();
         let x25519 = bytes(&account["x25519_public"], name);
         assert!(
             public.as_bytes().as_slice() == x25519.as_slice(),
-            "{name}: x25519 mismatch"
+            "x25519 mismatch"
         );
         let encaps = derive_mlkem768(&seed).unwrap().encaps_key;
         let expected_encaps = bytes(&account["encaps_key"], name);
         assert!(
             encaps.as_slice() == expected_encaps.as_slice(),
-            "{name}: encaps key mismatch"
+            "encaps key mismatch"
         );
         seeds.insert(name.clone(), seed);
         addresses.insert(name.clone(), address);

@@ -23,7 +23,7 @@ fn vector() -> Value {
     serde_json::from_str(&text).unwrap_or_else(|error| panic!("{path}: {error}"))
 }
 
-fn keys(object: &Value, expected: &[&str], context: &str) {
+fn keys(object: &Value, expected: &[&str], _context: &str) {
     let actual: BTreeSet<&str> = object
         .as_object()
         .unwrap()
@@ -31,20 +31,20 @@ fn keys(object: &Value, expected: &[&str], context: &str) {
         .map(String::as_str)
         .collect();
     let expected: BTreeSet<&str> = expected.iter().copied().collect();
-    assert!(actual == expected, "{context}: fields differ");
+    assert!(actual == expected, "fields differ");
 }
 
-fn text<'a>(value: &'a Value, context: &str) -> &'a str {
+fn text<'a>(value: &'a Value, _context: &str) -> &'a str {
     match value.as_str() {
         Some(text) => text,
-        None => panic!("{context}: not a string"),
+        None => panic!("not a string"),
     }
 }
 
 fn bytes(value: &Value, context: &str) -> Vec<u8> {
     match hex::decode(text(value, context)) {
         Ok(bytes) => bytes,
-        Err(_) => panic!("{context}: not hex"),
+        Err(_) => panic!("not hex"),
     }
 }
 
@@ -52,7 +52,7 @@ fn bytes32(value: &Value, context: &str) -> [u8; 32] {
     bytes(value, context)
         .as_slice()
         .try_into()
-        .unwrap_or_else(|_| panic!("{context}: not 32 bytes"))
+        .unwrap_or_else(|_| panic!("not 32 bytes"))
 }
 
 #[test]
@@ -94,19 +94,19 @@ fn members_join_over_the_hybrid_session_and_read_the_room() {
         let expected = bytes(&account["address"], name);
         assert!(
             address.as_slice() == expected.as_slice(),
-            "{name}: address mismatch"
+            "address mismatch"
         );
         let (_, public) = derive_keys_from_seed(&seed).unwrap();
         let x25519 = bytes(&account["x25519_public"], name);
         assert!(
             public.as_bytes().as_slice() == x25519.as_slice(),
-            "{name}: x25519 mismatch"
+            "x25519 mismatch"
         );
         let mlkem = derive_mlkem768(&seed).unwrap();
         let encaps = bytes(&account["encaps_key"], name);
         assert!(
             mlkem.encaps_key.as_slice() == encaps.as_slice(),
-            "{name}: encaps key mismatch"
+            "encaps key mismatch"
         );
         seeds.insert(name.clone(), seed);
         addresses.insert(name.clone(), address);
