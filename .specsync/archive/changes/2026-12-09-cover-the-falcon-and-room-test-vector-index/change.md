@@ -1,6 +1,6 @@
 ---
 id: cover-the-falcon-and-room-test-vector-index
-state: verifying
+state: archived
 type: bug_fix
 base_commit: aadea852b1ca80bde9c32a8268de01f8a54bd28f
 ---

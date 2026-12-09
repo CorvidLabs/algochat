@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "cover-the-falcon-and-room-test-vector-index",
   "slug": "cover-the-falcon-and-room-test-vector-index",
   "title": "Cover the Falcon and room test-vector index",
   "description": "Cover the Falcon and room test-vector index",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "aadea852b1ca80bde9c32a8268de01f8a54bd28f",
   "created_at": 1796835931,
-  "updated_at": 1796835964,
+  "updated_at": 1796836002,
   "affected_specs": [],
   "affected_paths": [
     "TEST-VECTORS.md"
