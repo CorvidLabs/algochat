@@ -39,9 +39,9 @@ jobs:
         if: github.event_name == 'pull_request'
         run: git fetch --no-tags origin "+refs/heads/${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
       - name: spec-sync check
-        uses: CorvidLabs/spec-sync@v6.1.1
+        uses: CorvidLabs/spec-sync@v6.4.2
         with:
-          version: "6.1.1"
+          version: "6.4.2"
           require-coverage: "0"
           lifecycle-enforce: "true"
       - name: spec-sync change audit

@@ -31,10 +31,7 @@ fn keys(object: &Value, expected: &[&str], context: &str) {
         .map(String::as_str)
         .collect();
     let expected: BTreeSet<&str> = expected.iter().copied().collect();
-    assert!(
-        actual == expected,
-        "{context}: fields differ"
-    );
+    assert!(actual == expected, "{context}: fields differ");
 }
 
 fn text<'a>(value: &'a Value, context: &str) -> &'a str {

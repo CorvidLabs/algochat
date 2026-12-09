@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1796836710,
+      "commit": "821ebff409518261646dac0219a20198464208e9",
+      "contract_digest": "e59bfff457fd09e3ea54c3b4330c29442a6f7e61c5f3c20c476376da9283944b",
+      "execution_digest": "1af46e6496727ed30400addea1813e4d873362abf5b1c2d6cb915e0f43497276",
+      "workspace_digest": "22c45f820efe65c808ea154e440535c2b665b1470e4962c1f97149cd243f21f7",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    }
+  ]
+}
