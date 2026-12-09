@@ -7,11 +7,11 @@
   "title": "Pin Spec Sync CI to 6.4.2 and the trust job to Ubuntu 24.04",
   "description": "Pin Spec Sync CI to 6.4.2 and the trust job to Ubuntu 24.04",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "821ebff409518261646dac0219a20198464208e9",
   "created_at": 1796836611,
-  "updated_at": 1796836713,
+  "updated_at": 1796836751,
   "affected_specs": [],
   "affected_paths": [
     ".github/workflows/spec-sync.yml",

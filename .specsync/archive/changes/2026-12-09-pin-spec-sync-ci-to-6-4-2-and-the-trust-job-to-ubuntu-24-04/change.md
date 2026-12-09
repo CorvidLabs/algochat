@@ -1,6 +1,6 @@
 ---
 id: pin-spec-sync-ci-to-6-4-2-and-the-trust-job-to-ubuntu-24-04
-state: verifying
+state: archived
 type: bug_fix
 base_commit: 821ebff409518261646dac0219a20198464208e9
 ---
