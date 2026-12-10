@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "cover-the-falcon-and-room-test-vector-index",
+  "implementation_commit": "d7113101920d28b4ee89e63db8ae4a76a11997d0",
+  "implementation_tree": "974106ca7630c0283688f80ba18c0a2aa4057c89",
+  "contract_digest": "e9e2072637ffdf4b48f1995d38b8f2cc7070908fbe8e22a06bea35ce6eae6c3c",
+  "workspace_digest": "a0f5369e520362312a808c86f33b02b4f7a0a516df4217d933c677a8f2208b37",
+  "closing_digest": "81b9d46cab37aae73cbdf35ea73b1cd864e39d083ee2413a0e65c45554c49f4c",
+  "review_digest": "fbae0641600b8c4a73e82e231efca5b02c4c8d4bbbf0367f93b93cec876b2058",
+  "finalization_digest": "4a85e432822ca7e41898c31b49418ab0cb9c111bbf62f8a3111f931c8911081e",
+  "timestamp": 1796836002
+}

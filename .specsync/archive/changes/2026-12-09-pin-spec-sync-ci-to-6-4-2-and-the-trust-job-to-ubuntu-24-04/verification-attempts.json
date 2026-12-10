@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1796836710,
+      "commit": "821ebff409518261646dac0219a20198464208e9",
+      "contract_digest": "e59bfff457fd09e3ea54c3b4330c29442a6f7e61c5f3c20c476376da9283944b",
+      "execution_digest": "1af46e6496727ed30400addea1813e4d873362abf5b1c2d6cb915e0f43497276",
+      "workspace_digest": "22c45f820efe65c808ea154e440535c2b665b1470e4962c1f97149cd243f21f7",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1796836712,
+      "commit": "cd617f4720f44602f5649cab360970e6dbc42bbe",
+      "contract_digest": "e59bfff457fd09e3ea54c3b4330c29442a6f7e61c5f3c20c476376da9283944b",
+      "execution_digest": "1af46e6496727ed30400addea1813e4d873362abf5b1c2d6cb915e0f43497276",
+      "workspace_digest": "b7dc04db2fe376aa8bdcae938e457ba7f60b24665ef4bf12978d86ea7a03e922",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1796836712,
+      "commit": "f27b690330a300d7e62351a4a3029ce55e257382",
+      "contract_digest": "e59bfff457fd09e3ea54c3b4330c29442a6f7e61c5f3c20c476376da9283944b",
+      "execution_digest": "1af46e6496727ed30400addea1813e4d873362abf5b1c2d6cb915e0f43497276",
+      "workspace_digest": "b7dc04db2fe376aa8bdcae938e457ba7f60b24665ef4bf12978d86ea7a03e922",
+      "acceptance_input_digest": "cde47b399d35b05f68384ee861c2adeb3540218ff45900e53bb07e1b66c041c5",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": ".github/workflows/spec-sync.yml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "d379018b5786dce3c0e6c995e5fbe6668bf18b084098b26e9cafe4e8073e92cb",
+            "entry_digest": "f0d3eb84e07fd055571a27ed5248a90b7ed3258bc7dbd46955e1fa52152da57d",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": ".github/workflows/trust.yml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ff5b714ba4e481494737bd32cdddcf74cdf2b9b3e510942371e9d3485ef8530f",
+            "entry_digest": "6af0c288740fd22034d302408a8fbecb6fa2d988b587386893f3637df84c3771",
+            "owners": [
+              "@exact:delivery"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check (no spec in scope)",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    }
+  ]
+}

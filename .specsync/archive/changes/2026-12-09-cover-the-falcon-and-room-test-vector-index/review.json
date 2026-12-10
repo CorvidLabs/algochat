@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "cover-the-falcon-and-room-test-vector-index",
+  "reviewer": "grok",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "d7113101920d28b4ee89e63db8ae4a76a11997d0",
+  "contract_digest": "e9e2072637ffdf4b48f1995d38b8f2cc7070908fbe8e22a06bea35ce6eae6c3c",
+  "execution_digest": "72fdbd4eb2757730ab34404f8fccb3e6de3d8bdc9404aafbe5a126e317087144",
+  "workspace_digest": "a0f5369e520362312a808c86f33b02b4f7a0a516df4217d933c677a8f2208b37",
+  "timestamp": 1796835994,
+  "relayed_by": {
+    "decided_by": "grok",
+    "words": "make sure you address all of those PR change requests and all",
+    "where": "Cursor chat, 2026-12-09",
+    "recorded_by": "grok"
+  }
+}

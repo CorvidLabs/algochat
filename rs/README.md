@@ -101,7 +101,7 @@ assert_eq!(restored.address(), account.address());
 // restored.signing_key(), encryption_private_key(), encryption_public_key(), mlkem768_keys()
 ```
 
-A phrase is exactly 25 lowercase words from the Algorand list with single spaces between them. Nothing is trimmed or lowercased, so normalize what a user types before calling in. A phrase from Raven web or Pera restores to the same address and keys as in TypeScript; `ts/conformance/vectors/07-mnemonic-accounts.json` pins this. Accounts are Ed25519 only. A phrase TypeScript `createRandomChatAccount` made for a Falcon-1024 account (its default) restores here to the Ed25519 address of those words, with the same encryption keys; Falcon is #69. `Debug` on an account prints no secret, and errors never repeat the phrase.
+A phrase is exactly 25 lowercase words from the Algorand list with single spaces between them. Nothing is trimmed or lowercased, so normalize what a user types before calling in. A phrase from Raven web or Pera restores to the same Ed25519 address and keys as in TypeScript; `ts/conformance/vectors/07-mnemonic-accounts.json` pins this. `restore_ed25519_account` is that Ed25519 account. `FalconAccount::from_mnemonic` is the Falcon-1024 account for the same words: a different address, the same X25519 keys, and compressed `pqsig` signatures from the released `algorand-falcon` 0.1.0 crate. `FalconAccount::rekeyed` authorizes an existing address with that Falcon key. `Debug` on an account prints no secret, and errors never repeat the phrase.
 
 ## Protocol
 

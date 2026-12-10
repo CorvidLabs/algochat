@@ -1,0 +1,43 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "grok",
+      "timestamp": 1796835955,
+      "digest": "e9e2072637ffdf4b48f1995d38b8f2cc7070908fbe8e22a06bea35ce6eae6c3c",
+      "note": "Leif 2026-12-09, Cursor chat: address the PR #92 review. This change only records that TEST-VECTORS.md is the index of the Falcon and room vectors.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "cover-the-falcon-and-room-test-vector-index",
+        "title": "Cover the Falcon and room test-vector index",
+        "description": "Cover the Falcon and room test-vector index",
+        "kind": "bug_fix",
+        "affected_specs": [],
+        "affected_paths": [
+          "TEST-VECTORS.md"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "TEST-VECTORS.md is the index of released vectors. The Rust and TypeScript tests check those bytes; this file does not change a requirement.",
+        "acceptance_criteria": [
+          "TEST-VECTORS.md names the Falcon-1024 and room vector files, and the Rust tests read those same files."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1796836002,
+      "digest": "81b9d46cab37aae73cbdf35ea73b1cd864e39d083ee2413a0e65c45554c49f4c",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

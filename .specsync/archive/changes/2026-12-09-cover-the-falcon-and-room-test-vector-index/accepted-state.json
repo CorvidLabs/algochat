@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "cover-the-falcon-and-room-test-vector-index",
+  "slug": "cover-the-falcon-and-room-test-vector-index",
+  "title": "Cover the Falcon and room test-vector index",
+  "description": "Cover the Falcon and room test-vector index",
+  "kind": "bug_fix",
+  "state": "accepted",
+  "canonical_applied": true,
+  "base_commit": "aadea852b1ca80bde9c32a8268de01f8a54bd28f",
+  "created_at": 1796835931,
+  "updated_at": 1796836002,
+  "affected_specs": [],
+  "affected_paths": [
+    "TEST-VECTORS.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "TEST-VECTORS.md is the index of released vectors. The Rust and TypeScript tests check those bytes; this file does not change a requirement.",
+  "acceptance_criteria": [
+    "TEST-VECTORS.md names the Falcon-1024 and room vector files, and the Rust tests read those same files."
+  ],
+  "selected_artifacts": [
+    "context",
+    "testing",
+    "tasks"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "public_contract": "no"
+  }
+}

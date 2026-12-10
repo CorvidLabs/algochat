@@ -37,6 +37,10 @@ hex = "0.4"
 data-encoding = "2.6"
 zeroize = "1.8"
 ml-kem = "0.3.3"
+# Released bindings for Algorand's deterministic compressed Falcon-1024
+# (the same C implementation go-algorand ships). Issue #69. Not a local Falcon.
+algorand-falcon = "0.1.0"
+num-bigint = "0.4"
 # ml-kem 0.3.3 enables ctutils through hybrid-array 0.4 and module-lattice 0.2.
 # ctutils 0.4.3 sets rust-version = "1.87". 0.4.2 keeps the 1.85 minimum and
 # still satisfies those crates' `ctutils = "0.4"` requirement.

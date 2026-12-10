@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "pin-spec-sync-ci-to-6-4-2-and-the-trust-job-to-ubuntu-24-04",
+      "reviewer": "grok",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "f27b690330a300d7e62351a4a3029ce55e257382",
+      "contract_digest": "e59bfff457fd09e3ea54c3b4330c29442a6f7e61c5f3c20c476376da9283944b",
+      "execution_digest": "1af46e6496727ed30400addea1813e4d873362abf5b1c2d6cb915e0f43497276",
+      "workspace_digest": "b7dc04db2fe376aa8bdcae938e457ba7f60b24665ef4bf12978d86ea7a03e922",
+      "timestamp": 1796836743
+    }
+  ]
+}

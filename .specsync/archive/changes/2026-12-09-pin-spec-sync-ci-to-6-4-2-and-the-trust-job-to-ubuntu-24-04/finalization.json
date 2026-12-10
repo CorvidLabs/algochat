@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "pin-spec-sync-ci-to-6-4-2-and-the-trust-job-to-ubuntu-24-04",
+  "implementation_commit": "f27b690330a300d7e62351a4a3029ce55e257382",
+  "implementation_tree": "16fcd32fbe1876d3ba34e7371ef83422b6f6fe14",
+  "contract_digest": "e59bfff457fd09e3ea54c3b4330c29442a6f7e61c5f3c20c476376da9283944b",
+  "workspace_digest": "b7dc04db2fe376aa8bdcae938e457ba7f60b24665ef4bf12978d86ea7a03e922",
+  "closing_digest": "81d01e324afb6187aa15f7bacb7421c12eaa5d62e2be87eeff14530a2e79c7ec",
+  "review_digest": "b757f585aa619d51c55cd2c6fa132253f9f89197adea369d3b291be7db51c64f",
+  "finalization_digest": "e645dfc4b2e12a3c51e6c26d3e3c49793a10e8071d4d52926cbc7317391be999",
+  "timestamp": 1796836751
+}

@@ -54,7 +54,9 @@ remaining able to decode version 1 messages.
 | `TAG_SIZE` | ChaCha20-Poly1305 authentication tag length, 16 bytes. |
 | `ENCRYPTED_SENDER_KEY_SIZE` | Wrapped sender-key field length, 48 bytes. |
 | `MAX_NOTE_SIZE` | Algorand note ceiling, 4096 bytes. A 4097-byte note is rejected. |
-| `payment_fee` | MicroAlgo fee for a note-carrying payment. The first 1024 bytes cost one minimum fee. Each byte past 1024 adds one ten-thousandth of the minimum fee, rounded up once. This crate has no Falcon signer, so the scheme component is one minimum fee. |
+| `FALCON_FEE_MULTIPLIER` | Falcon-1024 scheme-fee multiplier. The value is 3. |
+| `payment_fee` | Ed25519 note fee. The scheme component is one minimum fee. Each byte past 1024 adds one ten-thousandth of the minimum fee, rounded up once. |
+| `payment_fee_for_scheme` | Note fee for Ed25519 or Falcon-1024. Falcon-1024 pays `min_fee` times `FALCON_FEE_MULTIPLIER` before the same surcharge. |
 | `MAX_PAYLOAD_SIZE` | Largest standard plaintext compatible with a 4096-byte Algorand note, 3954 bytes. |
 | `NONCE_SIZE` | ChaCha20-Poly1305 nonce length, 12 bytes. |
 | `PUBLIC_KEY_SIZE` | X25519 and Ed25519 public-key length, 32 bytes. |
@@ -102,7 +104,7 @@ Handshake id 0x04 and data id 0x05 use version 0x02. Protocol 0x03 is room admin
 1. Standard envelopes use protocol ID `0x01`; only versions `0x01` and `0x02` are accepted.
 2. V2 encryption authenticates the full 126-byte header, including the encrypted sender-key field; sender-key wrapping uses empty AAD.
 3. Standard plaintext may not exceed 3954 bytes, so the encoded note is at most 4096 bytes. The header stays 126 bytes and the tag stays 16 bytes. An 882-byte plaintext still encrypts, and that note is at most 1024 bytes.
-4. A note payment fee is one minimum fee plus the consensus surcharge for bytes past 1024. At a minimum fee of 1000 microAlgos, notes of 1024, 2000, and 4096 bytes cost 1000, 1098, and 1308. This crate does not add a Falcon signer.
+4. An Ed25519 note payment fee is one minimum fee plus the consensus surcharge for bytes past 1024. At a minimum fee of 1000 microAlgos, notes of 1024, 2000, and 4096 bytes cost 1000, 1098, and 1308. A Falcon-1024 note pays three minimum fees before that surcharge: 3000, 3001, 3098, and 3308 for 1024, 1025, 2000, and 4096 bytes.
 5. Seed, public-key, nonce, signature, and fixed header fields are rejected at incorrect lengths.
 6. Sender and recipient can decrypt the same envelope through their corresponding ECDH path.
 
@@ -124,7 +126,7 @@ Handshake id 0x04 and data id 0x05 use version 0x02. Protocol 0x03 is room admin
 
 - **Given** a minimum fee of 1000 microAlgos and notes of 1024, 2000, and 4096 bytes
 - **When** `payment_fee` is applied
-- **Then** the fees are 1000, 1098, and 1308 microAlgos
+- **Then** the Ed25519 fees are 1000, 1098, and 1308 microAlgos, and the Falcon-1024 fees for 1024, 1025, 2000, and 4096 bytes are 3000, 3001, 3098, and 3308
 
 ### Scenario: V1 compatibility
 
@@ -167,3 +169,4 @@ Handshake id 0x04 and data id 0x05 use version 0x02. Protocol 0x03 is room admin
 | 2026-10-16 | CorvidLabs | Raise the note ceiling to 4096 bytes for protocol revision 1.2.1. Standard plaintext max is 3954. Note fees add the consensus surcharge above 1024 bytes on top of one minimum fee. This is not protocol 1.3. |
 | 2026-07-14 | CHG-0001-adopt-specsync-5-0-1-and-trust-1-0-0-governance-for-the-rust-algochat-implementa: Adopt SpecSync 5.0.1 and Trust 1.0.0 governance for the Rust AlgoChat implementation |
 | 2026-11-06 | CorvidLabs | #68: `encode_pq_announcement` and `pq_announcement_signing_input` write the ACPQ announcement byte for byte the way TypeScript does, checked against `vectors/pq-announcement-v1.json`. `parse_pq_announcement` results are unchanged. |
+| 2026-12-09 | CorvidLabs | #69: Falcon-1024 accounts sign `pqsig` payments. `payment_fee_for_scheme` applies the three-minimum-fee rule. |
